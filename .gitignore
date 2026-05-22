@@ -1,3 +1,25 @@
+# Environments
 venv/
-__pycache__/
+linux_venv/
 .env
+.env.*
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE Configuration
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Docker logs and system artifacts
+*.log
+mcp_secure_warden.zip
