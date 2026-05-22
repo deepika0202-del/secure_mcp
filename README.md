@@ -1,27 +1,19 @@
 # Secure MCP Warden 
 
-An enterprise-grade security proxy gateway that implements a dual-layer defense (Logic Guardrails + Docker Sandboxing) to prevent autonomous AI agents from compromising local host infrastructure.
+A security system that implements a dual-layer defense (Logic Guardrails + Docker Sandboxing) to prevent autonomous AI agents from compromising local host infrastructure.
 
-## Architectural Overview
-Autonomous AI agents utilizing the Model Context Protocol (MCP) frequently possess unrestricted operating system permissions. This project decouples agent "thinking" from system "execution" through two strict layers:
+1. The Warden (Logic Layer): An active proxy layer that parses incoming JSON-RPC strings dynamically using relative path calculations. It blocks access to sensitive directories (e.g., `.env`, `.ssh`) before the file system is ever engaged.
+2. The Sandbox Layer : Benign operations are wrapped programmatically using the Docker SDK. It spawns Linux containers mapped with Read-Only (`ro`) access, Zero Network connectivity (`network_mode="none"`)**, and an automatic self-destruct cycle to achieve true runtime isolation.
 
-1. **The Warden (Logic Layer)**: An active proxy layer that parses incoming JSON-RPC strings dynamically using relative path calculations. It blocks access to sensitive directories (e.g., `.env`, `.ssh`) before the file system is ever engaged.
-2. **The Prison (Sandbox Layer)**: Benign operations are wrapped programmatically using the Docker SDK. It spawns ephemeral Linux containers mapped with **Read-Only (`ro`)** access, **Zero Network connectivity (`network_mode="none"`)**, and an automatic self-destruct cycle to achieve true runtime isolation.
-
----
-
-## 🛠️ System Prerequisites
+##  System Prerequisites
 - **Operating System**: Linux (Ubuntu 24.04 LTS recommended) or Windows + WSL 2
 - **Container Engine**: Docker Desktop (Active & Running)
 - **Runtime Environment**: Python 3.11+ / Node.js 18+ (for frontend integration)
-
----
 
 ## Installation & Setup
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com
    cd mcp-secure-warden
    ```
 
@@ -39,7 +31,7 @@ Autonomous AI agents utilizing the Model Context Protocol (MCP) frequently posse
 
 
 
-## Simulation & Testing Pipeline
+## To run file
 
 To demonstrate the gateway logic independently of commercial IDE API constraints, initialize the system through the official open-source **MCP Inspector** proxy manager:
 
